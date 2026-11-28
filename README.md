@@ -20,7 +20,7 @@
 
 <br /><br />
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Pipeline stages](#pipeline-stages) · [Data schema](#data-schema) · [Automation](#automation) · [Project structure](#project-structure) · [FAQ](#faq)
+[In plain English](#how-it-works-in-plain-english) · [Quick start](#quick-start) · [Architecture](#architecture) · [Pipeline stages](#pipeline-stages) · [Data schema](#data-schema) · [Automation](#automation) · [Project structure](#project-structure) · [FAQ](#faq)
 
 <code>python -m pipeline.run && streamlit run app.py</code>
 
@@ -36,6 +36,19 @@
 <img src="assests/dashboard.png" alt="LiveWeatherPipeLine Streamlit Dashboard showing global weather KPIs, temperature trends, wind speeds, and latest snapshot table" width="1100" />
 
 </div>
+
+---
+
+## How It Works (In Plain English)
+
+Imagine you wanted a live weather board for 5 cities around the world, **without ever having to look up the weather or update a spreadsheet yourself.** This project is a **robot weather reporter** that does the entire job automatically, 24/7:
+
+1. **The Messenger (`extract.py`)** — Every 6 hours, it visits a free public weather service (Open-Meteo) and asks for the current temperature, wind, humidity, and pressure in Copenhagen, London, New York, Singapore, and Tokyo.
+2. **The Quality Inspector (`validate.py`)** — Before saving anything, it double-checks the numbers to make sure nothing is broken or nonsensical (e.g., humidity isn't `150%`). Bad data is blocked at the door.
+3. **The Organizer (`transform.py`)** — It standardizes every timestamp to the same clock (UTC), calculates how much colder or warmer it *feels* compared to the actual temperature, and labels wind speeds as **Calm**, **Breezy**, or **Windy**.
+4. **The Filing Cabinet (`load.py`)** — It saves the clean report into a fast digital filing cabinet (`DuckDB` + `Parquet`) and is smart enough **never to save duplicate copies** if it checks the same hour twice.
+5. **The TV Screen (`app.py`)** — Anyone can open [liveweatherpipeline.streamlit.app](https://liveweatherpipeline.streamlit.app/) in their browser to explore the latest numbers, trends, and a world map—or click a button to fetch a fresh snapshot on the spot.
+6. **The Alarm Clock (`.github/workflows/etl.yml`)** — GitHub wakes the robot up every 6 hours, runs all the steps above, and saves the new data—even when your laptop is turned off.
 
 ---
 
