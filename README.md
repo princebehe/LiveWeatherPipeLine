@@ -1,6 +1,12 @@
 # Self-Updating Live Data Pipeline & Dashboard
 
-An automated, zero-API-key data pipeline that ingests live weather observations from the [Open-Meteo API](https://open-meteo.com/), validates schemas with **Pydantic**, transforms data with **Polars**, stores deduplicated history in **DuckDB + Parquet**, and serves a live **Streamlit + Plotly** dashboard refreshed on a schedule via **GitHub Actions**.
+[![Live Dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://liveweatherpipeline.streamlit.app/)
+
+**Live App:** https://liveweatherpipeline.streamlit.app/
+
+![Live Weather Dashboard](assests/dashboard.png)
+
+An automated, zero-API-key data pipeline that ingests live weather observations from the [Open-Meteo API](https://open-meteo.com/), validates schemas with **Pydantic**, transforms data with **Polars**, stores deduplicated history in **DuckDB + Parquet**, and serves a live **Streamlit + Altair** dashboard refreshed on a schedule via **GitHub Actions**.
 
 ## Architecture
 
@@ -8,7 +14,7 @@ An automated, zero-API-key data pipeline that ingests live weather observations 
 Open-Meteo API ──▶ extract.py (httpx) ──▶ validate.py (Pydantic)
                                                 │
                                                 ▼
-Streamlit + Plotly (app.py) ◀── DuckDB / Parquet ◀── transform.py (Polars)
+Streamlit + Altair (app.py) ◀── DuckDB / Parquet ◀── transform.py (Polars)
 ```
 
 ## Quickstart
@@ -31,4 +37,3 @@ streamlit run app.py
 
 ## Next Customizations
 - Swap `DEFAULT_CITIES` in `src/pipeline/extract.py` for your own cities or add air-quality endpoints.
-- Deploy `app.py` to **Streamlit Community Cloud** and add the live URL at the top of this README.
